@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even-balance | Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts as fallback/supplement -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- CONTROL PANEL (DASHBOARD) -->
+    <main id="dashboard" class="together-shell">
+        <header class="top-header">
+            <h1>Even-balance</h1>
+        </header>
+
+        <!-- BALANCE SECTION -->
+        <section class="section">
+            <h3 class="section-title">Overview</h3>
+            <div class="card">
+                <div class="row">
+                    <span>Total Balance</span>
+                    <strong id="total-balance">$0.00</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANSACTION FORM -->
+        <section class="section">
+            <h3 class="section-title">New Transaction</h3>
+            <div class="card">
+                <form id="transaction-form" class="button-group">
+                    <div class="input-row">
+                        <input type="number" id="amount" placeholder="Amount (0.00)" step="0.01" required>
+                        <select id="type" required>
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                            <option value="transfer">Transfer</option>
+                        </select>
+                    </div>
+                    <div class="input-row">
+                        <select id="category" required>
+                            <!-- Categories populated via JS -->
+                        </select>
+                        <input type="text" id="description" placeholder="Description (optional)">
+                    </div>
+                    <button type="submit" class="primary-button">Register Transaction</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- CATEGORY MANAGER -->
+        <section class="section">
+            <h3 class="section-title">Categories</h3>
+            <div class="card">
+                <div class="button-group">
+                    <div class="input-row">
+                        <input type="text" id="new-category" placeholder="New category name">
+                        <button id="add-category" class="primary-button">Add</button>
+                    </div>
+                    <div id="category-list-tags" class="tag-cloud">
+                        <!-- Tags via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANSACTIONS LIST -->
+        <section class="section">
+            <h3 class="section-title">Recent Activity</h3>
+            <div id="transaction-list" class="log-box">
+                <p>No transactions yet...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- GLASSES HUD MODE -->
+    <div id="hud-mode" class="hud-container hidden">
+        <div class="hud-content">
+            <header class="hud-header">
+                <div class="scanline"></div>
+                <div class="hud-label">ACCOUNT BALANCE</div>
+                <div id="hud-balance" class="hud-value">$0.00</div>
+            </header>
+
+            <div class="hud-history">
+                <div class="hud-label">LAST TRANSACTIONS</div>
+                <div id="hud-transactions" class="hud-list">
+                    <!-- HUD items via JS -->
+                </div>
+            </div>
+
+            <footer class="hud-footer">
+                <button id="exit-hud" class="hud-exit-btn">EXIT HUD</button>
+            </footer>
+        </div>
+    </div>
+
+    <script type="module">
+        import * as SDK from '@evenrealities/even_hub_sdk';
+        window.SDK = SDK;
+        window.waitForEvenAppBridge = SDK.waitForEvenAppBridge || SDK.pe;
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>

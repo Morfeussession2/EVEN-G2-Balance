@@ -1,0 +1,14 @@
+{
+    "app_id": 9991240,
+    "package_id": "com.evenrealities.balance",
+    "name": "Even Balance",
+    "version": "1.0.0",
+    "description": "Personal Finance HUD for G2",
+    "entrypoint": "index.html",
+    "entry": "index.html",
+    "os_version": "1.0",
+    "permissions": [
+        "display",
+        "gestures"
+    ]
+}

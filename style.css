@@ -1,0 +1,283 @@
+/* ===== FONTS (Even G2 provided) ===== */
+@font-face {
+    font-family: 'EvenRoster';
+    src: url('fonts/EvenRosterGrotesk_Final20Only.otf') format('opentype');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'EvenSignature';
+    src: url('fonts/EvenSignature_Final20Only.otf') format('opentype');
+    font-weight: normal;
+}
+
+/* ===== VARIABLES & BASE ===== */
+:root {
+    --bg-main: #d9d9d9;
+    --card-bg: #ececec;
+    --primary: #e7e07a;
+    --text-dark: #333;
+    --text-muted: #555;
+    --hud-green: #00FF66;
+    --hud-bg: #000000;
+}
+
+body {
+    background: var(--bg-main);
+    font-family: 'EvenRoster', sans-serif;
+    margin: 0;
+    transition: background 0.3s ease;
+}
+
+/* ===== DASHBOARD LAYOUT ===== */
+.together-shell {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.top-header h1 {
+    font-family: 'EvenSignature', sans-serif;
+    font-size: 26px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.section {
+    margin-bottom: 26px;
+}
+
+.section-title {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* ===== CARDS & INPUTS ===== */
+.card {
+    background: var(--card-bg);
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+input,
+select {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'EvenRoster';
+}
+
+/* ===== BUTTONS ===== */
+.primary-button {
+    background: var(--primary);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-family: 'EvenRoster';
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.secondary-button {
+    background: #dcdcdc;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: 'EvenRoster';
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    opacity: 0.8;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== TRANSACTIONS & TAGS ===== */
+.log-box {
+    background: var(--card-bg);
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'EvenTime', monospace;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.tag {
+    background: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tag .remove {
+    cursor: pointer;
+    color: red;
+    font-weight: bold;
+}
+
+/* ===== HUD MODE (CYBERPUNK) ===== */
+.hud-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--hud-bg);
+    color: var(--hud-green);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    font-family: 'EvenTime', 'VT323', monospace;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.hud-content {
+    width: 320px;
+    /* Glasses display focus area */
+    position: relative;
+    border: 1px solid rgba(0, 255, 102, 0.2);
+    padding: 20px;
+}
+
+.hud-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.hud-label {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.hud-value {
+    font-size: 32px;
+    text-shadow: 0 0 10px var(--hud-green);
+}
+
+.hud-list {
+    margin-top: 15px;
+}
+
+.hud-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    margin-bottom: 10px;
+    animation: flicker 0.1s infinite alternate;
+}
+
+.hud-exit-btn {
+    margin-top: 40px;
+    background: transparent;
+    border: 1px solid var(--hud-green);
+    color: var(--hud-green);
+    padding: 10px 20px;
+    font-family: 'EvenTime';
+    cursor: pointer;
+    width: 100%;
+}
+
+/* SCANLINE ANIMATION */
+.scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(0, 255, 102, 0.1);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    from {
+        top: 0;
+    }
+
+    to {
+        top: 100%;
+    }
+}
+
+@keyframes flicker {
+    0% {
+        opacity: 0.97;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* TYPES STYLE */
+.income {
+    color: #00FF66;
+}
+
+.expense {
+    color: #FF4444;
+}
+
+.transfer {
+    color: #44CCFF;
+}

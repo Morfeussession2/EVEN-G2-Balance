@@ -1,0 +1,20 @@
+{
+    "name": "even-balance",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "evenhub qr --path \"/\" --http && vite",
+        "build": "vite build",
+        "pack": "npm run build && evenhub pack app.json dist",
+        "qr": "evenhub qr -p 5173 --path \"/\" --http",
+        "sim": "evenhub-simulator http://localhost:5173 && vite"
+    },
+    "dependencies": {
+        "@evenrealities/even_hub_sdk": "^0.0.7"
+    },
+    "devDependencies": {
+        "@evenrealities/evenhub-simulator": "^0.1.2",
+        "vite": "^6.0.5"
+    }
+}
